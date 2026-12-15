@@ -71,9 +71,9 @@ public class PostgresqlDataBaseDialect extends AbstractDataBaseDialect {
         // 处理数据类型变更
         if (oldColumn == null || !oldColumn.getDataTypeDefinition().equals(column.getDataTypeDefinition())) {
             if (split) {
-                sql += ", ";
+                sql += ",";
             }
-            sql += "ALTER COLUMN "; // ${columnName} TYPE ${dataType} USING ${columnName}::${dataType}";
+            sql += " ALTER COLUMN "; // ${columnName} TYPE ${dataType} USING ${columnName}::${dataType}";
             sql += column.getColumnName();
             sql += " TYPE ";
             sql += getDataTypeDefinition(column);
@@ -88,9 +88,9 @@ public class PostgresqlDataBaseDialect extends AbstractDataBaseDialect {
         // 处理默认值变更
         if (oldColumn == null || !Objects.equals(oldColumn.getDefaultValue(), column.getDefaultValue())) {
             if (split) {
-                sql += ", ";
+                sql += ",";
             }
-            sql += "ALTER COLUMN ";
+            sql += " ALTER COLUMN ";
             sql += column.getColumnName();
 
             if (StringUtil.hasText(column.getDefaultValue())) {
